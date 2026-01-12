@@ -1,0 +1,199 @@
+:root {
+  --purple-dark: #2a003f;
+  --purple-main: #7e3ff2;
+  --purple-light: #c9a6ff;
+  --orange-accent: #ff9900;
+  --text-light: #f3f3f3;
+  --glass: rgba(255,255,255,0.06);
+  --glow: 0 0 25px rgba(126,63,242,0.9);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: radial-gradient(circle at top, #06000f, #0d001a, #000);
+  color: var(--text-light);
+  font-family: 'Segoe UI', Arial, sans-serif;
+  text-align: center;
+  min-height: 100vh;
+}
+
+/* ===== HEADER ===== */
+h1 {
+  background: linear-gradient(90deg, #3e0066, #7e3ff2, #3e0066);
+  background-size: 200% 100%;
+  padding: 22px;
+  font-size: 2.3em;
+  letter-spacing: 3px;
+  color: #fff;
+  animation: header-flow 6s infinite linear, header-glow 3s infinite alternate;
+}
+
+@keyframes header-flow {
+  0% { background-position: 0% }
+  100% { background-position: 200% }
+}
+
+@keyframes header-glow {
+  from { text-shadow: 0 0 10px var(--purple-main); }
+  to { text-shadow: 0 0 25px var(--purple-light); }
+}
+
+/* ===== CANVAS ===== */
+canvas {
+  background: #000;
+  border: 5px solid var(--purple-main);
+  border-radius: 18px;
+  width: 95vw;
+  max-width: 520px;
+  margin: 20px auto;
+  box-shadow: var(--glow);
+  display: block;
+}
+
+/* ===== CONTROL PANEL ===== */
+.info {
+  max-width: 520px;
+  margin: 18px auto;
+  background: var(--glass);
+  backdrop-filter: blur(12px);
+  padding: 18px;
+  border-radius: 18px;
+  box-shadow: var(--glow);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+.info button {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #8a4bff, #5f1ad1);
+  color: #fff;
+  border: none;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 5px #3b0077, 0 0 12px rgba(126,63,242,0.8);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.info button:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px #3b0077;
+}
+
+.info label {
+  font-size: 16px;
+  color: #ddd;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.info input[type='number'] {
+  width: 80px;
+  padding: 7px;
+  border-radius: 10px;
+  border: 2px solid var(--purple-main);
+  background: rgba(0,0,0,0.6);
+  color: #fff;
+  font-size: 16px;
+  text-align: center;
+}
+
+/* ===== STATS ===== */
+.amounts {
+  flex-basis: 100%;
+  margin-top: 12px;
+  animation: pulse 3s infinite;
+  color: var(--purple-light);
+}
+
+.amounts p {
+  margin: 6px 0;
+  font-size: 17px;
+}
+
+@keyframes pulse {
+  0% { text-shadow: 0 0 5px var(--purple-main); }
+  50% { text-shadow: 0 0 18px var(--purple-light); }
+  100% { text-shadow: 0 0 5px var(--purple-main); }
+}
+
+/* ===== MUSIC PLAYER ===== */
+.music-player {
+  background: linear-gradient(160deg, #250033, #12001f);
+  padding: 18px;
+  margin: 22px auto;
+  max-width: 520px;
+  border-radius: 18px;
+  box-shadow: var(--glow);
+  color: #fff;
+}
+
+.music-player h2 {
+  margin-bottom: 10px;
+  font-size: 1.5em;
+  animation: header-glow 3s infinite alternate;
+}
+
+.music-player .now-playing {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+  font-size: 1em;
+}
+
+/* ===== MUSIC WAVE ===== */
+.wave {
+  display: inline-flex;
+  gap: 4px;
+}
+.wave span {
+  width: 4px;
+  height: 12px;
+  background: linear-gradient(#ffcc66, var(--orange-accent));
+  border-radius: 4px;
+  animation: wave 1s infinite ease-in-out;
+}
+
+.wave.paused span { animation-play-state: paused; }
+
+@keyframes wave {
+  0%,100% { height: 12px; opacity: 0.5; }
+  50% { height: 26px; opacity: 1; }
+}
+
+/* ===== PLAYER BUTTONS ===== */
+.music-player button {
+  margin: 6px;
+  padding: 11px 22px;
+  border-radius: 50px;
+  background: linear-gradient(145deg, #ffb347, #ff8800);
+  color: #000;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(255,153,0,0.7);
+  transition: transform 0.15s;
+}
+
+.music-player button:hover {
+  transform: scale(1.05);
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 480px) {
+  h1 { font-size: 1.9em; }
+  .info button { width: 52px; height: 52px; font-size: 14px; }
+  .info input { width: 65px; }
+}

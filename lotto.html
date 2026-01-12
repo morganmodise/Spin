@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EKSE Africa Wild Slots</title>
+  <style>
+    :root {
+      --purple-dark: #3e0066;
+      --purple-main: #7e3ff2;
+      --purple-light: #b88af9;
+      --orange-accent: #ff9900;
+      --text-light: #eee;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #111;
+      color: var(--text-light);
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+
+    h1 {
+      background: var(--purple-dark);
+      padding: 20px;
+      font-size: 2.2em;
+      letter-spacing: 2px;
+      color: #fff;
+      animation: header-glow 3s infinite alternate;
+    }
+
+    @keyframes header-glow {
+      0% { text-shadow: 0 0 10px var(--purple-main); }
+      100% { text-shadow: 0 0 20px var(--purple-light); }
+    }
+
+    canvas {
+      background: #000;
+      border: 6px solid var(--purple-main);
+      border-radius: 16px;
+      width: 95vw;
+      max-width: 420px;
+      margin: 20px auto;
+      box-shadow: 0 0 20px var(--purple-main);
+      display: block;
+    }
+
+    .info {
+      max-width: 420px;
+      margin: 16px auto;
+      background: #1c001f;
+      padding: 16px;
+      border-radius: 16px;
+      box-shadow: 0 0 15px var(--purple-main);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .info button {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--purple-main);
+      color: #fff;
+      border: none;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px #4b0082;
+      transition: background 0.3s, transform 0.1s;
+    }
+
+    .info button:hover {
+      background: var(--purple-light);
+      transform: scale(1.05);
+    }
+
+    .info label {
+      font-size: 16px;
+      color: #ccc;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .info input[type="number"] {
+      width: 80px;
+      padding: 6px;
+      border-radius: 8px;
+      border: 2px solid var(--purple-main);
+      background: #222;
+      color: #fff;
+      font-size: 16px;
+      text-align: center;
+    }
+
+    .amounts {
+      flex-basis: 100%;
+      margin-top: 10px;
+      animation: pulse 3s infinite;
+      color: var(--purple-light);
+    }
+
+    .amounts p {
+      margin: 6px 0;
+      font-size: 16px;
+    }
+
+    @keyframes pulse {
+      0% { color: var(--purple-light); }
+      50% { color: #fff; }
+      100% { color: var(--purple-light); }
+    }
+
+    .music-player {
+      background: var(--purple-dark);
+      padding: 16px;
+      margin: 20px auto;
+      max-width: 420px;
+      border-radius: 16px;
+      box-shadow: 0 0 20px var(--purple-main);
+      color: #fff;
+    }
+
+    .music-player h2 {
+      margin-bottom: 10px;
+      font-size: 1.4em;
+      animation: header-glow 3s infinite alternate;
+    }
+
+    .music-player .now-playing {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+      font-size: 1em;
+    }
+
+    .wave {
+      display: inline-flex;
+      gap: 3px;
+      vertical-align: middle;
+    }
+    .wave span {
+      display: block;
+      width: 3px;
+      height: 12px;
+      background: var(--orange-accent);
+      animation: wave 1s infinite ease-in-out;
+    }
+
+    .wave.paused span {
+      animation-play-state: paused;
+    }
+
+    .wave span:nth-child(1) { animation-delay: 0s; }
+    .wave span:nth-child(2) { animation-delay: 0.2s; }
+    .wave span:nth-child(3) { animation-delay: 0.4s; }
+    .wave span:nth-child(4) { animation-delay: 0.6s; }
+    .wave span:nth-child(5) { animation-delay: 0.8s; }
+
+    @keyframes wave {
+      0%, 100% { height: 12px; opacity: 0.6; }
+      50% { height: 24px; opacity: 1; }
+    }
+
+    .music-player button {
+      margin: 6px;
+      padding: 10px 20px;
+      border-radius: 50px;
+      background: var(--orange-accent);
+      color: #000;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .music-player button:hover {
+      background: #ffaa33;
+    }
+
+    @media (max-width: 480px) {
+      h1 { font-size: 1.8em; }
+      .info button { width: 50px; height: 50px; font-size: 14px; }
+      .info input[type="number"] { width: 60px; font-size: 14px; }
+      .music-player button { padding: 8px 16px; font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <h1>🌍 EKSE WILD SLOTS 🌍</h1>
+  <canvas id="slotCanvas" width="400" height="300"></canvas>
+
+  <div class="info">
+    <button id="spinBtn" disabled>⟳</button>
+    <button id="autoBtn">A</button>
+    <label>Bet: R<input type="number" id="betInput" value="100" min="10" step="10"></label>
+    <div class="amounts">
+      <p>Balance: R<span id="balance">1000</span></p>
+      <p>Total Win: R<span id="win">0</span></p>
+      <p>Last Spin: R<span id="lastWin">0</span></p>
+    </div>
+  </div>
+
+  <div class="music-player">
+    <h2>🎵 Background Music</h2>
+    <div class="now-playing">
+      <span id="nowPlaying">Loading...</span>
+      <span class="wave" id="wave">
+        <span></span><span></span><span></span><span></span><span></span>
+      </span>
+    </div>
+    <button id="btnPlayPause">Pause</button>
+    <button id="btnNext">Next</button>
+    <button id="btnMute">Mute</button>
+  </div>
+
+  <script>
+    (() => {
+      const nowPlayingEl = document.getElementById('nowPlaying');
+      const waveEl = document.getElementById('wave');
+      const playPauseBtn = document.getElementById('btnPlayPause');
+      const nextBtn = document.getElementById('btnNext');
+      const muteBtn = document.getElementById('btnMute');
+
+      let audio = new Audio();
+      let playlist = [
+        "music/Monday/track1.mp3",
+        "music/Monday/track2.mp3",
+        "music/Monday/track3.mp3"
+      ];
+
+      function shuffle(array) {
+        for (let i = array.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [array[i], array[j]] = [array[j], array[i]];
+        }
+      }
+
+      shuffle(playlist);
+      let currentTrackIndex = 0;
+      let muted = false;
+      let firstPlay = true;
+
+      function playCurrentTrack() {
+        if (!playlist.length) return;
+        audio.src = playlist[currentTrackIndex];
+        audio.play().then(() => {
+          const trackName = playlist[currentTrackIndex].split('/').pop();
+          nowPlayingEl.textContent = trackName;
+          playPauseBtn.textContent = "Pause";
+          waveEl.classList.remove('paused');
+
+          if (firstPlay) {
+            announceDate();
+            firstPlay = false;
+          }
+        }).catch(console.error);
+      }
+
+      function nextTrack() {
+        currentTrackIndex = (currentTrackIndex + 1) % playlist.length;
+        playCurrentTrack();
+      }
+
+      audio.addEventListener('ended', nextTrack);
+
+      audio.addEventListener('pause', () => {
+        waveEl.classList.add('paused');
+      });
+      audio.addEventListener('play', () => {
+        waveEl.classList.remove('paused');
+      });
+
+      playPauseBtn.addEventListener('click', () => {
+        if (audio.paused) {
+          audio.play();
+          playPauseBtn.textContent = "Pause";
+        } else {
+          audio.pause();
+          playPauseBtn.textContent = "Play";
+        }
+      });
+
+      nextBtn.addEventListener('click', nextTrack);
+
+      muteBtn.addEventListener('click', () => {
+        muted = !muted;
+        audio.muted = muted;
+        muteBtn.textContent = muted ? "Unmute" : "Mute";
+      });
+
+      function announceDate() {
+        if ('speechSynthesis' in window) {
+          const now = new Date();
+          const month = now.toLocaleString('default', { month: 'long' });
+          const day = now.getDate();
+          const year = now.getFullYear();
+          const text = `${month} ${day}, ${year}. Current Hot Tracks this month in Africa.`;
+          const utterance = new SpeechSynthesisUtterance(text);
+          utterance.rate = 0.95;
+          utterance.pitch = 1;
+          speechSynthesis.speak(utterance);
+        }
+      }
+
+      // Start automatically
+      playCurrentTrack();
+
+    })();
+  </script>
+</body>
+</html>
